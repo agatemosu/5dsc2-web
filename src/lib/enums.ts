@@ -25,6 +25,7 @@ export enum StageType {
 	Purge = 'PURGE',
 	Bracket = 'BRACKET',
 	GrandFinal = 'GRAND_FINAL',
+	ShowMatch = 'SHOWMATCH',
 }
 
 export enum MatchStatus {

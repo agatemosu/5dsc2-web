@@ -19,6 +19,7 @@ export const load: PageServerLoad = async (event) => {
 	const round = await db.query.rounds.findFirst({
 		where: {
 			slug: event.params.slug,
+			mappoolPublishedAt: { lt: Temporal.Now.instant() },
 		},
 		with: {
 			matches: {
@@ -37,16 +38,13 @@ export const load: PageServerLoad = async (event) => {
 		},
 	});
 
-	if (
-		round?.mappoolPublishedAt == null ||
-		Temporal.Instant.compare(Temporal.Now.instant(), round.mappoolPublishedAt) < 0
-	) {
-		return error(403);
+	if (!round) {
+		return error(404);
 	}
 
 	const rounds = await db.query.rounds.findMany({
 		where: {
-			stageType: { NOT: StageType.Qualifiers },
+			stageType: { notIn: [StageType.Qualifiers, StageType.ShowMatch] },
 		},
 		columns: { slug: true, name: true, mappoolPublishedAt: true },
 	});
