@@ -64,7 +64,7 @@ export const dates = {
 	},
 	grandfinals: {
 		start: getDate('2026-11-14 00:00'),
-		end: getDate('2026-11-15 23:59'),
+		end: getDate('2026-11-22 23:59'),
 		text: 'grandfinals',
 	},
 };
