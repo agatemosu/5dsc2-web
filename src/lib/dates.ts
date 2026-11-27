@@ -1,3 +1,5 @@
+import { Temporal } from 'temporal-polyfill';
+
 function getDate(dateWithoutTimezone: string) {
 	return Temporal.ZonedDateTime.from(dateWithoutTimezone + '[Europe/Madrid]');
 }

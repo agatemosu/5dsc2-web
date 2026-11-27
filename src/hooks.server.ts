@@ -1,11 +1,16 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 
+import { dates, isPastAndProd } from '#lib/dates.ts';
 import * as auth from '#lib/server/auth.ts';
 
 const handleAuth: Handle = async ({ event, resolve }) => {
 	if (event.url.pathname.startsWith('/api')) {
 		event.locals.apiKey = event.request.headers.get('x-api-key');
 
+		return resolve(event);
+	}
+
+	if (isPastAndProd(dates.grandfinals.end)) {
 		return resolve(event);
 	}
 

@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 
 	import logo from '#lib/assets/logo.svg?url';
+	import { dates, isFutureAndProd } from '#lib/dates.ts';
 	import { getNavigationItems } from '#lib/navigation.ts';
 	import type { OsuUser } from '#lib/server/db/schema.ts';
 
@@ -43,15 +44,17 @@
 		</ul>
 	</nav>
 
-	{#if user}
-		<img
-			src="https://a.ppy.sh/{user.id}"
-			alt="Avatar de {user.username}"
-			class="mt-10 size-20 shadow-md"
-		/>
-	{:else}
-		<a href={resolve('/auth/osu')} class="bg-accent px-2 py-1 text-white hover:opacity-80">
-			Acceder
-		</a>
+	{#if isFutureAndProd(dates.grandfinals.end)}
+		{#if user}
+			<img
+				src="https://a.ppy.sh/{user.id}"
+				alt="Avatar de {user.username}"
+				class="mt-10 size-20 shadow-md"
+			/>
+		{:else}
+			<a href={resolve('/auth/osu')} class="bg-accent px-2 py-1 text-white hover:opacity-80">
+				Acceder
+			</a>
+		{/if}
 	{/if}
 </header>

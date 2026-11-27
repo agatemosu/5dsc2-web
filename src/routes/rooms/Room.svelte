@@ -3,6 +3,7 @@
 	import { tooltip } from 'svooltip';
 
 	import InstantTooltip from '#lib/components/InstantTooltip.svelte';
+	import { dates, isFutureAndProd } from '#lib/dates.ts';
 	import type { QualifierRoomWithPlayers } from '#lib/types.ts';
 
 	interface Props {
@@ -70,7 +71,7 @@
 		>
 			MP LINK
 		</a>
-	{:else}
+	{:else if isFutureAndProd(dates.grandfinals.end)}
 		<form class="ml-auto" method="post" action="?/select" use:enhance>
 			<input type="hidden" name="room_id" value={room.id} />
 
