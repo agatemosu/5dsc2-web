@@ -7,7 +7,8 @@ import {
 	type AnySQLiteColumn,
 } from 'drizzle-orm/sqlite-core';
 
-import type { DraftEntry, Grade, MatchStatus, Mod, StageType } from '#lib/enums.ts';
+import type { Grade, MatchStatus, Mod, StaffRole, StageType } from '#lib/enums.ts';
+import type { DraftEntry } from '#lib/types.ts';
 
 import { instant } from './timestamp';
 
@@ -34,6 +35,25 @@ export const players = snakeCase.table('players', {
 	}),
 	seed: integer(),
 });
+
+export const staff = snakeCase.table('staff', {
+	id: integer().primaryKey({ autoIncrement: true }),
+	userId: integer()
+		.notNull()
+		.unique()
+		.references(() => users.id, { onDelete: 'cascade' }),
+});
+
+export const staffRoles = snakeCase.table(
+	'staff_roles',
+	{
+		staffId: integer()
+			.notNull()
+			.references(() => staff.id, { onDelete: 'cascade' }),
+		role: text().$type<StaffRole>().notNull(),
+	},
+	(t) => [unique('staff_roles_staff_id_role_unique').on(t.staffId, t.role)],
+);
 
 export const osuUsers = snakeCase.table('osu_users', {
 	id: integer().primaryKey(),
@@ -172,6 +192,8 @@ export const sessions = snakeCase.table('sessions', {
 
 export type User = typeof users.$inferSelect;
 export type Player = typeof players.$inferSelect;
+export type Staff = typeof staff.$inferSelect;
+export type StaffRoleEntry = typeof staffRoles.$inferSelect;
 export type OsuUser = typeof osuUsers.$inferSelect;
 export type DiscordUser = typeof discordUsers.$inferSelect;
 export type QualifierRoom = typeof qualifierRooms.$inferSelect;

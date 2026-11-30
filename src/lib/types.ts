@@ -9,6 +9,8 @@ import type {
 	Score,
 } from '#lib/server/db/schema.ts';
 
+import type { DraftAction, DraftActor } from './enums';
+
 // users
 export type PlayerWithOsu<
 	PlayerFields extends keyof Player = keyof Player,
@@ -36,6 +38,13 @@ export type MatchWithPlayers = Match & {
 export type MatchWithPotentials = MatchWithPlayers & {
 	potentialMatches: MatchWithPlayers[] | null;
 };
+
+export interface DraftEntry {
+	action: DraftAction;
+	actor: DraftActor;
+	pick: string;
+	winner?: DraftActor;
+}
 
 // stats
 export type ScoreWithPlayer = Score & { player: PlayerWithOsu<'id', 'username'> };

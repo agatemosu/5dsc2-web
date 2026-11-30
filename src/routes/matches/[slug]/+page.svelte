@@ -30,7 +30,7 @@
 	let matchesWithPotentials = $derived(
 		data.round.matches
 			.filter((match) => !match.parentMatchId)
-			.map((match) => ({
+			.map((match): MatchWithPotentials => ({
 				...match,
 				potentialMatches:
 					match.teamBlueId !== null && match.teamRedId !== null ? null : getPotentials(match),

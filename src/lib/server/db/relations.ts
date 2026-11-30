@@ -35,6 +35,17 @@ export const relations = defineRelations(schema, (r) => ({
 			optional: false,
 		}),
 	},
+	staff: {
+		osu: r.one.osuUsers({
+			from: r.staff.userId.through(r.users.id),
+			to: r.osuUsers.id.through(r.users.osuId),
+			optional: false,
+		}),
+		roles: r.many.staffRoles({
+			from: r.staff.id,
+			to: r.staffRoles.staffId,
+		}),
+	},
 	qualifierRooms: {
 		players: r.many.players({
 			from: r.qualifierRooms.id,

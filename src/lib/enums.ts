@@ -46,9 +46,15 @@ export enum DraftActor {
 	Blue = 'BLUE',
 }
 
-export interface DraftEntry {
-	action: DraftAction;
-	actor: DraftActor;
-	pick: string;
-	winner?: DraftActor;
+export enum StaffRole {
+	GFX = 'GFX',
+	WebDesigner = 'WEB_DESIGNER',
+	ClientDesigner = 'CLIENT_DESIGNER',
+	Referee = 'REFEREE',
+	Pooler = 'POOLER',
+	Mapper = 'MAPPER',
+	Filmmaker = 'FILMMAKER',
+	Playtester = 'PLAYTESTER',
+	Streamer = 'STREAMER',
+	Caster = 'CASTER',
 }
