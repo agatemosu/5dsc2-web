@@ -1,9 +1,14 @@
 import * as env from '$app/env/private';
-import { redirect } from '@sveltejs/kit';
 
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {
 	const url = new URL('/events', env.MATCH_EVENTS_URL);
-	return redirect(308, url, { external: true });
+	return new Response(null, {
+		status: 308,
+		headers: {
+			Location: url.toString(),
+			'Access-Control-Allow-Origin': 'http://127.0.0.1:24050',
+		},
+	});
 };
