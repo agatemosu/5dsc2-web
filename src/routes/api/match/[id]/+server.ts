@@ -7,7 +7,7 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async (event) => {
 	const match = await db.query.matches.findFirst({
 		where: { id: event.params.id },
-		columns: { rundown: true },
+		columns: { id: true, rundown: true },
 	});
 
 	if (!match) {
